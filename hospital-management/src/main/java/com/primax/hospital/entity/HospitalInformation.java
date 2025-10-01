@@ -1,21 +1,41 @@
 package com.primax.hospital.entity;
 
+import com.primax.common.entity.BaseEntity;
+//import com.primax.hotel.entity.HotelInformation;
+
 import javax.persistence.*;
 import java.util.Date;
+
 //import  lombok.Data;
 //@Data
 @Entity
 @Table(name = "HOSPITAL_INFORMATION")
-public class HospitalInformation {
+public class HospitalInformation extends BaseEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "hospital_seq")
+    @SequenceGenerator(name = "hospital_seq", sequenceName = "hospital_sequence", allocationSize = 1)
     private Integer id;
     private Integer hospitalId;
     private String hospitalName;
-    private String hospitalLocation ;
-    private Date   hospitalOpenedDate;
-    private Date  hospitalClosedDate;
+    private String hospitalLocation;
+    private Date hospitalOpenedDate;
+    private Date hospitalClosedDate;
     private Integer hospitalTotalSeat;
+
+
+    // this is for the relationship between the two table
+   // @OneToOne(mappedBy = "hospitalInformation")
+    //private HotelInformation hotelInformation;
+    // this is "hospitalInformation" comes from the hotelInformation table .this is field
+
+   // public HotelInformation getHotelInformation() {
+      //  return hotelInformation;
+   // }
+
+   // public void setHotelInformation(HotelInformation hotelInformation) {
+      //  this.hotelInformation = hotelInformation;
+   // }
+
 
     public Integer getId() {
         return id;
@@ -72,4 +92,5 @@ public class HospitalInformation {
     public void setHospitalTotalSeat(Integer hospitalTotalSeat) {
         this.hospitalTotalSeat = hospitalTotalSeat;
     }
+
 }
